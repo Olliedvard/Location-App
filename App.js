@@ -1,20 +1,51 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { NavigationContainer } from '@react-navigation/native';
+import LocationsScreen from './components/LocationScreen';
+import AddLocation from './components/AddLocation';
+import MapScreen from './components/MapScreen';
+import { Ionicons } from '@expo/vector-icons'; 
 
-export default function App() {
+const Tab = createBottomTabNavigator();
+
+const App = () => {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
-}
+    <NavigationContainer>
+      <Tab.Navigator screenOptions={{ headerShown: false }}>
+        
+        <Tab.Screen
+          name="Locations"
+          component={LocationsScreen}
+          options={{
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="location-sharp" size={size} color={color} />
+            ),
+          }}
+        />
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+        <Tab.Screen
+          name="Add Location"
+          component={AddLocation}
+          options={{
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="add-circle" size={size} color={color} />
+            ),
+          }}
+        />
+
+        <Tab.Screen
+          name="Map"
+          component={MapScreen}
+          options={{
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="map" size={size} color={color} />
+            ),
+          }}
+        />
+
+      </Tab.Navigator>
+    </NavigationContainer>
+  );
+};
+
+export default App;
